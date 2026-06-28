@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guía de estudio para el examen de Historia de la Cultura: la locura como construcción cultural y la historia de la fotografía.">
+<title>Examen Historia de la Cultura — Guía de estudio</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --card:#ffffff; --ink:#1f2328; --muted:#5b636e;
+    --line:#e3ddd2; --accent:#7c4a2d; --accent-soft:#f0e6dc;
+    --accent2:#2f5d50; --accent2-soft:#e3efe9; --chip:#efeae1;
+    --shadow:0 1px 3px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.05);
+  }
+  [data-theme="dark"]{
+    --bg:#15171a; --card:#1e2126; --ink:#e9eaec; --muted:#9aa3ad;
+    --line:#2c3036; --accent:#d39a6f; --accent-soft:#2a221c;
+    --accent2:#7fc4ae; --accent2-soft:#1b2723; --chip:#262a30;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; -webkit-text-size-adjust:100%;
+  }
+  header.top{
+    position:sticky; top:0; z-index:50; background:var(--bg);
+    border-bottom:1px solid var(--line); padding:.65rem 1rem;
+    display:flex; align-items:center; gap:.6rem;
+  }
+  .top h1{font-size:1.02rem; margin:0; font-weight:700; flex:1; line-height:1.25}
+  .top h1 span{display:block; font-size:.72rem; font-weight:500; color:var(--muted)}
+  #theme{
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:999px; padding:.45rem .7rem; font-size:.9rem; cursor:pointer;
+    min-width:44px; min-height:40px;
+  }
+  #theme:active{transform:scale(.96)}
+  .wrap{max-width:760px; margin:0 auto; padding:1rem 1rem 4rem}
+  .intro{color:var(--muted); font-size:.94rem; margin:.2rem 0 1.1rem}
+  .tools{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem}
+  #search{
+    flex:1; min-width:180px; padding:.7rem .9rem; font-size:1rem;
+    border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink);
+  }
+  .btn{
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:12px; padding:.6rem .8rem; font-size:.85rem; cursor:pointer; min-height:44px;
+  }
+  .btn:active{transform:scale(.97)}
+  nav.jump{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.4rem}
+  nav.jump a{
+    text-decoration:none; font-size:.85rem; font-weight:600; padding:.5rem .8rem;
+    border-radius:999px; background:var(--chip); color:var(--ink); border:1px solid var(--line);
+  }
+  .block-head{
+    margin:1.8rem 0 .9rem; padding:.8rem 1rem; border-radius:14px;
+    background:var(--accent-soft); border:1px solid var(--line);
+  }
+  .block-head.b2{background:var(--accent2-soft)}
+  .block-head .kicker{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700}
+  .block-head h2{margin:.15rem 0 .25rem; font-size:1.25rem}
+  .block-head p{margin:0; font-size:.9rem; color:var(--muted)}
+  details.card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    margin:.8rem 0; box-shadow:var(--shadow); overflow:hidden;
+  }
+  details.card[open]{border-color:var(--accent)}
+  .b2 details.card[open]{border-color:var(--accent2)}
+  summary{
+    list-style:none; cursor:pointer; padding:.95rem 1rem; display:flex; gap:.7rem; align-items:flex-start;
+  }
+  summary::-webkit-details-marker{display:none}
+  .tag{
+    flex-shrink:0; font-size:.72rem; font-weight:800; color:#fff; background:var(--accent);
+    border-radius:8px; padding:.25rem .5rem; margin-top:.15rem; min-width:42px; text-align:center;
+  }
+  .b2 .tag{background:var(--accent2)}
+  .s-meta{flex:1; min-width:0}
+  .s-meta .ttl{font-weight:700; font-size:1rem; line-height:1.3}
+  .s-meta .by{font-size:.82rem; color:var(--muted); margin-top:.15rem}
+  .chev{flex-shrink:0; color:var(--muted); transition:transform .2s; margin-top:.2rem}
+  details[open] .chev{transform:rotate(180deg)}
+  .body{padding:0 1rem 1.1rem}
+  .central{
+    background:var(--accent-soft); border-radius:12px; padding:.7rem .85rem; font-size:.95rem; margin:.2rem 0 1rem;
+  }
+  .b2 .central{background:var(--accent2-soft)}
+  .central b{color:var(--accent)}
+  .b2 .central b{color:var(--accent2)}
+  h4.lbl{
+    font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);
+    margin:1.1rem 0 .4rem; font-weight:800;
+  }
+  .body p{margin:.5rem 0}
+  .body ul{margin:.4rem 0; padding-left:1.2rem}
+  .body li{margin:.32rem 0}
+  .chuleta{background:var(--chip); border-radius:12px; padding:.7rem .9rem .7rem; margin:.3rem 0}
+  .chuleta ul{margin:.2rem 0; padding-left:1.15rem}
+  .keyfacts{display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0}
+  .keyfacts span{
+    font-size:.8rem; background:var(--chip); border:1px solid var(--line);
+    border-radius:999px; padding:.3rem .65rem;
+  }
+  .method{counter-reset:step; list-style:none; padding:0; margin:.4rem 0}
+  .method li{
+    background:var(--chip); border:1px solid var(--line); border-radius:12px;
+    padding:.7rem .9rem .7rem 3rem; position:relative; margin:.45rem 0;
+  }
+  .method li::before{
+    counter-increment:step; content:counter(step); position:absolute; left:.7rem; top:.7rem;
+    width:1.7rem; height:1.7rem; border-radius:50%; background:var(--accent2); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.85rem;
+  }
+  .gloss dt{font-weight:700; margin-top:.8rem}
+  .gloss dd{margin:.15rem 0 0; color:var(--muted); font-size:.93rem}
+  .nohit{display:none; color:var(--muted); text-align:center; padding:2rem 0}
+  footer{margin-top:2.5rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.82rem}
+  mark{background:#ffe49b; color:#1f2328; border-radius:3px}
+  [data-theme="dark"] mark{background:#6b5524; color:#fff}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Historia de la Cultura<span>Guía de repaso · examen jueves</span></h1>
+  <button id="theme" aria-label="Cambiar tema">🌙</button>
+</header>
+
+<div class="wrap">
+  <p class="intro">Repaso de las 9 lecturas en dos bloques. Toca cada lectura para abrir el <b>resumen detallado</b> y la <b>chuleta</b> de repaso rápido. Pensado para leer en el teléfono.</p>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Buscar (autor, concepto, fecha…)" autocomplete="off">
+    <button class="btn" id="toggleAll">Abrir todo</button>
+  </div>
+
+  <nav class="jump">
+    <a href="#bloque1">① La locura</a>
+    <a href="#bloque2">② La fotografía</a>
+    <a href="#metodo">Analizar una foto</a>
+    <a href="#glosario">Glosario</a>
+  </nav>
+
+  <div id="content">
+
+  <!-- ===================== BLOQUE 1 ===================== -->
+  <section id="bloque1">
+  <div class="block-head">
+    <div class="kicker">Bloque 1</div>
+    <h2>La locura como construcción cultural</h2>
+    <p>Qué se considera "locura" depende de la cultura y la época. De los mitos griegos al encierro clásico y al manicomio femenino en Costa Rica.</p>
+  </div>
+
+  <details class="card">
+    <summary>
+      <span class="tag">L10</span>
+      <span class="s-meta">
+        <span class="ttl">Psicopatologías en la Grecia antigua a través de sus mitos</span>
+        <span class="by">Julio López Saco · 2006</span>
+      </span>
+      <span class="chev">▾</span>
+    </summary>
+    <div class="body">
+      <div class="central"><b>Idea central:</b> En Grecia la locura se explicaba a la vez por causas <b>divinas</b> (castigo de los dioses, posesión) y <b>naturales</b> (desequilibrio de humores). Lo que se considera "locura" depende de la cultura: <b>quien se extralimita de lo culturalmente consentido es tildado de loco</b>.</div>
+
+      <div class="keyfacts">
+        <span>Empédocles · Heródoto · Platón</span><span>bilis negra → melancolía</span><span>epilepsia = morbus sacer</span>
+      </div>
+
+      <h4 class="lbl">Resumen detallado</h4>
+      <p><b>Dualidad enfermedad/locura.</b> Los griegos creían en un origen sobrenatural de las enfermedades, pero también en causas naturales. Convivieron dos medicinas sin que una sustituyera a la otra: la <b>mágico-religiosa</b> (vinculada al alma, ejercida por los <i>iatromantis</i>, hombres-médicos adivinos) y la <b>empírico-técnica y racional</b> (vinculada al cuerpo, de los físicos). El paso del <i>mythos</i> al <i>logos</i> fue una nueva preponderancia, no un desbancamiento.</p>
+      <p><b>Etiología y tipología.</b> Empédocles distinguía dos tipos de manía (corporal y por impureza del alma); Heródoto, una doble explicación (divina y natural). La locura <b>natural</b> venía del exceso de un humor —sobre todo la <b>bilis negra</b>, origen de la <b>melancolía</b>— o de factores externos (clima, vino). La <b>epilepsia</b> se consideraba "enfermedad sagrada". La locura <b>divina</b> era castigo o posesión (<i>éntheos</i>). Platón (<i>Fedro</i>) la dividió en cuatro: <b>báquica</b> (Dioniso), <b>profética</b> (Apolo), <b>poética</b> (Musas) y <b>erótica</b> (Afrodita/Eros).</p>
+      <p><b>Síntomas y terapia.</b> Delirio, alucinaciones, espumarajos, convulsiones, vagar cantando o bailando, violencia. La terapia era homeopática y simpatética: purificaciones con agua (marina), fuego y sangre; <b>meloterapia</b> (música) y danza; farmacopea (el eléboro negro con que Melampo curó a las Prétides); y la <b>terapia teatral</b> (catarsis).</p>
+      <p><b>Sociedad y "parientes" de la locura.</b> En el derecho griego se incapacitaba al loco (no podía testar ni casarse), pero se juzgaban los <i>actos</i> cometidos, no el estar enfermo. El <b>asesinato</b> y el <b>suicidio</b> son los "hermanos" de la locura: aparecen triadas locura–asesinato–suicidio (Heracles; Cíquiro).</p>
+
+      <h4 class="lbl">Chuleta de repaso</h4>
+      <div class="chuleta"><ul>
+        <li>Locura = en parte <b>construcción cultural</b> (lo que excede lo "consentido").</li>
+        <li>Dos causas: <b>divina</b> (posesión/castigo) y <b>natural</b> (humores, bilis negra → melancolía).</li>
+        <li>Dos medicinas conviven: mágico-religiosa (<i>iatromantis</i>) y empírico-técnica (físicos).</li>
+        <li>Platón, 4 manías divinas: <b>báquica, profética, poética, erótica</b>.</li>
+        <li>Terapia: purificación (agua/fuego/sangre), música, danza, eléboro, teatro (catarsis).</li>
+        <li>Locura ↔ asesinato ↔ suicidio = trilogía de actos "impíos". Mito clave: las Prétides curadas por Melampo.</li>
+      </ul></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="tag">L11</span>
+      <span class="s-meta">
+        <span class="ttl">El gran encierro (Historia de la locura en la época clásica)</span>
+        <span class="by">Michel Foucault</span>
+      </span>
+      <span class="chev">▾</span>
+    </summary>
+    <div class="body">
+      <div class="central"><b>Idea central:</b> En la época clásica (s. XVII) la locura —liberada en el Renacimiento— es <b>reducida al silencio</b> mediante el "gran encierro". Descartes la expulsa del pensamiento (<i>"yo, que pienso, no puedo estar loco"</i>) y la sociedad la encierra junto a pobres y ociosos.</div>
+
+      <div class="keyfacts">
+        <span>1656 · Hôpital Général de París</span><span>≈1% de la población</span><span>"tercer orden de la represión"</span>
+      </div>
+
+      <h4 class="lbl">Resumen detallado</h4>
+      <p><b>Descartes y la exclusión racional.</b> En el camino de la duda, el sueño y el error pueden integrarse en la búsqueda de la verdad, pero <b>la locura no</b>: queda excluida por el propio sujeto que piensa. La No-Razón del Renacimiento (Montaigne) se exilia; se traza una línea divisoria entre razón y sinrazón.</p>
+      <p><b>El gran encierro (1656).</b> Decreto de fundación del <b>Hôpital Général de París</b>, que agrupa la Salpêtrière, Bicêtre y otros. <b>No es un establecimiento médico</b>: es una estructura semijurídica del orden monárquico y burgués, "el tercer orden de la represión", con directores de poder casi absoluto. Pocos años después encerraba ~6.000 personas (≈1% de París). En <b>1676</b> un edicto ordena un Hôpital Général en cada ciudad del reino; la Iglesia participa (Vicente de Paúl reorganiza Saint-Lazare; los Hermanos de San Juan de Dios fundan Charenton, 1645).</p>
+      <p><b>Fenómeno europeo.</b> Alemania: <i>Zuchthäusern</i> (correccionales, Hamburgo ~1620). Inglaterra: <i>houses of correction</i> (acta de 1575) y <i>workhouses</i> (Bristol, 1697). Se encierra mezclados a <b>pobres, desempleados, vagabundos, libertinos, enfermos y locos</b>: una percepción para nosotros indiferenciada, pero clara para el hombre clásico.</p>
+      <p><b>El sentido del encierro.</b> No es médico: es político, social, religioso, económico y <b>moral</b>. Con la Reforma (Lutero, Calvino) la pobreza pierde su "positividad mística": de experiencia religiosa que la santificaba pasa a falta moral contra el orden del Estado (laicización de la caridad + castigo moral de la miseria). El encierro es asunto de <b>"policía"</b>: un <b>imperativo de trabajo</b> y la <b>condena de la ociosidad</b> ("la mendicidad y la ociosidad, fuentes de todos los desórdenes"). Tiene doble valor reversible: <b>asistencia y castigo</b> a la vez, según el "valor moral" del internado.</p>
+
+      <h4 class="lbl">Chuleta de repaso</h4>
+      <div class="chuleta"><ul>
+        <li>Tesis: el <b>encierro</b> sustituye al diálogo con la locura → la razón clásica la <b>silencia</b>.</li>
+        <li>Descartes: la locura queda fuera del pensamiento racional.</li>
+        <li>Fecha clave: <b>1656, Hôpital Général de París</b> (Salpêtrière, Bicêtre). NO es hospital médico.</li>
+        <li>Se mezcla a locos con pobres, vagabundos, libertinos = los "internados".</li>
+        <li>Causas del encierro: <b>económicas y morales</b> (ética del trabajo, condena de la ociosidad), no terapéuticas.</li>
+        <li>Es "cosa de policía": doble función de <b>asistencia y represión</b>.</li>
+      </ul></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="tag">L12</span>
+      <span class="s-meta">
+        <span class="ttl">La construcción cultural de la locura femenina en Costa Rica</span>
+        <span class="by">Mercedes Flores González</span>
+      </span>
+      <span class="chev">▾</span>
+    </summary>
+    <div class="body">
+      <div class="central"><b>Idea central:</b> En el Estado liberal costarricense (fines del s. XIX – inicios del XX) la "locura femenina" se <b>construyó culturalmente</b> ligada a la sexualidad, la maternidad, la obediencia doméstica y el control emocional. El <b>manicomio</b> (Hospicio Nacional de Locos / <b>Asilo Chapuí</b>) funcionó como dispositivo de vigilancia, clasificación y normalización.</div>
+
+      <div class="keyfacts">
+        <span>Asilo Chapuí (desde 1897)</span><span>historiales clínicos 1894–1913</span><span>anamnesis = voz de terceros</span>
+      </div>
+
+      <h4 class="lbl">Resumen detallado</h4>
+      <p><b>Contexto.</b> La consolidación del Estado liberal (expansión cafetalera, urbanización, higienismo, positivismo) define una <b>feminidad ideal</b>: pureza, obediencia, maternidad, religiosidad y domesticidad. Estas ideas permitieron justificar la subordinación femenina y la medicalización del cuerpo de las mujeres.</p>
+      <p><b>La anamnesis.</b> Al ingresar una mujer, la historia de su trastorno se construía con la <b>versión de terceros</b> (familia, policía, médicos), <b>sin el relato de la propia interna</b>: se presumía que, al estar "enajenada", carecía de discernimiento. Así se borraban las condiciones histórico-sociales del padecimiento, reducido a "signos patológicos".</p>
+      <p><b>El cuerpo como registro de la violencia.</b> El cuerpo femenino aparece como reservorio de enfermedad: padecimientos ginecológicos, <b>contagios venéreos del esposo</b>, embarazos, abortos y muertes de hijos, maternidad prolífica y puerperio. La corporeidad cifraba —de forma no verbalizada— la violencia cotidiana y los duelos no resueltos, que los médicos traducían en "trastorno".</p>
+      <p><b>Sexualidad, honor y clase.</b> La sexualidad se reguló moralmente (desexualización del deseo, ideal de pureza). Las diferencias de clase eran claras: a las <b>señoritas de la burguesía</b> la deshonra sexual les costaba la expulsión familiar (descrita con cuidado), mientras que a las <b>mujeres populares</b> se las patologizaba más explícitamente (<i>moral insanity</i>, deambulación, prostitución). Los <b>abusos sexuales e incestos</b> eran silenciados y la responsabilidad se desplazaba a la mujer; la causa del trastorno se atribuía a "herencia", "epilepsia" o "puerperio", ocultando su origen social.</p>
+
+      <h4 class="lbl">Chuleta de repaso</h4>
+      <div class="chuleta"><ul>
+        <li>Tesis: la locura femenina es <b>construcción social y cultural</b>, no un dato natural.</li>
+        <li>Lugar: <b>Asilo Chapuí</b> (antes Hospicio Nacional de Locos, renombrado en 1897), Costa Rica.</li>
+        <li>Fuente: <b>historiales clínicos (H.C.) ~1894–1913</b>.</li>
+        <li><b>Anamnesis</b> = historia de la enfermedad contada por terceros → se silencia la voz de la mujer.</li>
+        <li>El <b>cuerpo</b> (maternidad, sexualidad, sífilis del marido, duelos) registra la violencia vivida.</li>
+        <li>Sesgo de <b>clase</b>: burguesía (deshonra → expulsión) vs. populares (más patologizadas).</li>
+        <li>Conecta con Foucault (manicomio = dispositivo disciplinario).</li>
+      </ul></div>
+    </div>
+  </details>
+  </section>
+
+  <!-- ===================== BLOQUE 2 ===================== -->
+  <section id="bloque2" class="b2">
+  <div class="block-head b2">
+    <div class="kicker">Bloque 2</div>
+    <h2>Historia de la fotografía</h2>
+    <p>Del nacimiento técnico de la imagen a las vanguardias, la mujer (objeto y sujeto) y la fotografía post mortem.</p>
+  </div>
+
+  <details class="card">
+    <summary>
+      <span class="tag">L13</span>
+      <span class="s-meta">
+        <span class="ttl">Origen y expansión mundial de la fotografía</span>
+        <span class="by">Carmelo Raydan · 2013</span>
+      </span>
+      <span class="chev">▾</span>
+    </summary>
+    <div class="body">
+      <div class="central"><b>Idea central:</b> La fotografía nace en la Europa noroccidental de la primera mitad del s. XIX por condiciones sociales concretas (<b>Revolución Industrial, burguesía, positivismo</b>). Su desarrollo técnico y su difusión mundial fueron <b>desiguales</b> por el dominio de los países hegemónicos sobre la periferia.</div>
+
+      <div class="keyfacts">
+        <span>Niépce 1826</span><span>Daguerre 1839</span><span>Fox Talbot 1841</span><span>Kodak 1888</span>
+      </div>
+
+      <h4 class="lbl">Resumen detallado</h4>
+      <p><b>Por qué nace cuando nace.</b> La Revolución Industrial, el poder de la burguesía, el deseo de conocer lugares y personajes lejanos y la filosofía <b>positivista</b> (la verdad se comprueba sobre hechos objetivos) crean el terreno para una técnica que "copia" la realidad por medios físico-químicos.</p>
+      <p><b>Cronología técnica.</b> <b>Niépce (1826)</b>, Heliografía (8 h de exposición). <b>Daguerre (1839)</b>, daguerrotipo: gran detalle pero imagen <b>única e irreproducible</b>. <b>Fox Talbot (1841)</b>, calotipo: produce <b>negativo reproducible</b>. <b>Niépce de Saint-Victor (1847)</b>, a la albúmina (placa de vidrio). <b>Frederick Scott Archer (1851)</b>, colodión húmedo (+ variantes ambrotipo y ferrotipo). <b>Kennett (1873)</b>, placa seca de gelatina. <b>George Eastman (1888)</b>, cámara <b>Kodak</b> (la fotografía se populariza). <b>Leica 35 mm (1925)</b>; <b>Kodachrome</b> color (1937); <b>Polaroid</b> de Edwin Land (1947).</p>
+      <p><b>Disparidad tecnológica.</b> Desde el Renacimiento, unos países hegemónicos (capitalistas) dominan a una periferia dependiente y empobrecida; por eso el aporte fotográfico del "tercer mundo" fue nulo o pobre.</p>
+      <p><b>Evolución estilística.</b> Tres escuelas iniciales: <b>Neoclasicismo, Romanticismo y Realismo</b> (este ligado al Positivismo). La fotografía influye en la pintura → <b>Impresionismo</b> (1874, en el estudio de Nadar). Luego el <b>Art Nouveau</b>: foto <b>pictorialista</b> (imita la pintura, desenfoques) vs. <b>"puritana"</b> (fiel a la esencia fotográfica).</p>
+      <p><b>Latinoamérica.</b> <b>Hércules Florence</b> (Brasil, 1833) fue el primero en usar la palabra "fotografía", cinco años antes que en Europa. El daguerrotipo llega ~1840 con fotógrafos viajeros europeos. La primera generación criolla (último tercio del XIX) procede de la clase privilegiada y refleja ideales positivistas de "orden y progreso"; la <b>Modernidad</b> (denuncia, imagen militante) llega hacia 1930. Más obras conservadas: Argentina, Brasil, México.</p>
+
+      <h4 class="lbl">Chuleta de repaso</h4>
+      <div class="chuleta"><ul>
+        <li>Nace por: <b>Revolución Industrial + burguesía + positivismo</b>.</li>
+        <li>Línea técnica: Niépce 1826 → Daguerre 1839 (única) → Fox Talbot 1841 (negativo) → colodión 1851 → Kodak 1888 → Leica 1925 → color 1937 → Polaroid 1947.</li>
+        <li>Estilos: Neoclasicismo → Romanticismo → Realismo; influye en el Impresionismo (Nadar, 1874); Art Nouveau (pictorialista vs. puritana).</li>
+        <li>América Latina: <b>Hércules Florence</b> usa la palabra "fotografía" (1833, Brasil).</li>
+        <li>Desarrollo desigual: centros hegemónicos vs. periferia dependiente.</li>
+      </ul></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="tag">L14</span>
+      <span class="s-meta">
+        <span class="ttl">Fotografía y vanguardias históricas</span>
+        <span class="by">M.ª José Mulet Gutiérrez y Miguel Seguí Aznar · 1992</span>
+      </span>
+      <span class="chev">▾</span>
+    </summary>
+    <div class="body">
+      <div class="central"><b>Idea central:</b> La fotografía fue un medio <b>fundamental</b> de las vanguardias históricas (primeras décadas del s. XX). Lo decisivo: dejó de ser "espejo del mundo" (mímesis) para volverse <b>producción autónoma</b>, rompiendo con la tradición mimética y con el pictorialismo.</div>
+
+      <div class="keyfacts">
+        <span>Futurismo · Vorticismo</span><span>Dadá (fotomontaje)</span><span>Vanguardia soviética</span><span>Surrealismo</span>
+      </div>
+
+      <h4 class="lbl">Resumen detallado</h4>
+      <p><b>Una nueva fotografía.</b> Frente a la crítica que la marginó ante las artes plásticas, la foto de vanguardia introduce: unión <b>foto + gráfica</b> (tipografía, diseño, revistas, carteles); auge editorial (Moholy-Nagy, <i>Pintura, fotografía, cine</i>, 1925); la foto como tema de exposiciones (<i>Film und Foto</i>, 1929); teorización (Walter Benjamin, <i>Pequeña historia de la fotografía</i>, 1931); y nuevos recursos: <b>fotograma</b> (sin cámara), picados y contrapicados, fotomontaje, solarización.</p>
+      <p><b>Futurismo y vorticismo.</b> Futurismo (Italia, manifiesto de <b>Marinetti, 1909</b>): las <b>fotodinámicas</b> de los <b>hermanos Bragaglia</b> (<i>Fotodinamismo futurista</i>, 1912) buscan captar el <b>gesto/movimiento</b> (no la secuencia analítica de Marey y Muybridge); fueron censuradas por los propios pintores futuristas (Boccioni). Vorticismo (Inglaterra): <b>Alvin Langdon Coburn</b> y sus <b>vortografías</b> (con el "vortoscopio"; Ezra Pound).</p>
+      <p><b>Dadaísmo.</b> Acuñan el término <b>fotomontaje</b> (grupo de Berlín: Hausmann, Höch, Grosz, Heartfield). Principio del <b>azar/automatismo</b> (Tzara). Fotografía sin cámara: <b>shadografías</b> (Christian Schad, 1918), <b>rayogramas</b> (Man Ray, 1921) y <b>fotogramas</b> (Moholy-Nagy, 1922). El fotomontaje como arma de <b>denuncia</b> (corrupción de la República de Weimar). Primera Feria Internacional Dadá, Berlín 1920.</p>
+      <p><b>Vanguardia soviética.</b> Tras 1917: <b>Rodchenko</b> y el grupo/revista <b>LEF / Nuevo Lef</b>; <b>El Lissitzky</b>. La "nueva visión" (ángulos inusuales, picados/contrapicados) como punto de vista <b>socialista</b>. El fotomontaje se concibe como <b>educación de masas y propaganda</b> (no irónico como el dadaísta). Stalin lo trunca con el <b>realismo socialista</b>.</p>
+      <p><b>Surrealismo.</b> Revistas (<i>La Révolution Surréaliste</i>, 1924; <i>Minotaure</i>). <b>Automatismo psíquico</b> (Breton, manifiesto 1924). Man Ray (rayografías, solarización —redescubierta por Lee Miller, 1929). El <b>cuerpo de la mujer</b> como sujeto obsesivo, "ídolo de pasión y objeto erótico". Cierre: abandono de la mímesis y superación de la perspectiva convencional; <b>Moholy-Nagy</b> como figura clave.</p>
+
+      <h4 class="lbl">Chuleta de repaso</h4>
+      <div class="chuleta"><ul>
+        <li>Tesis: la foto deja de ser <b>espejo del mundo</b> → producción autónoma (rompe la mímesis y el pictorialismo).</li>
+        <li><b>Futurismo</b>: fotodinámicas de los <b>Bragaglia</b> (gesto, no secuencia). <b>Vorticismo</b>: Coburn, vortografías.</li>
+        <li><b>Dadá</b>: inventa el <b>fotomontaje</b>; fotografía sin cámara (Schad, Man Ray, Moholy-Nagy).</li>
+        <li><b>Soviética</b>: Rodchenko/El Lissitzky; "nueva visión"; fotomontaje = propaganda.</li>
+        <li><b>Surrealismo</b>: automatismo (Breton), Man Ray, solarización; cuerpo femenino como objeto.</li>
+        <li>Figura clave de toda la vanguardia fotográfica: <b>Moholy-Nagy</b>.</li>
+      </ul></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="tag">L15</span>
+      <span class="s-meta">
+        <span class="ttl">La mujer como objeto (modelo) y sujeto (fotógrafa) en la fotografía</span>
+        <span class="by">Ana M. Muñoz-Muñoz y María Barbaño González-Moreno · 2014</span>
+      </span>
+      <span class="chev">▾</span>
+    </summary>
+    <div class="body">
+      <div class="central"><b>Idea central:</b> La fotografía nació en un ámbito <b>dominado por hombres</b>; la mujer fue primero <b>objeto/modelo</b> (musa, mirada patriarcal o <i>male gaze</i>) antes que <b>sujeto/fotógrafa</b>. Desde los años 60-70 el <b>feminismo</b> convierte la fotografía en herramienta de denuncia y de reapropiación de la propia imagen y el cuerpo.</div>
+
+      <div class="keyfacts">
+        <span>Stoller, Sex and Gender (1968)</span><span>male gaze</span><span>autorretrato como crítica</span>
+      </div>
+
+      <h4 class="lbl">Resumen detallado</h4>
+      <p><b>De objeto a sujeto.</b> Al inicio la mujer aparece ante la cámara (musa, objeto de deseo, símbolo de belleza). Las primeras fotógrafas accedieron "a la sombra" de maridos o padres. Pioneras: <b>Constance Talbot</b> y <b>Anna Atkins</b> (cianotipos de algas, <i>Photographs of British Algae</i>, 1843–53, primer libro ilustrado con fotografías); <b>Julia Margaret Cameron</b> (pionera del pictorialismo); <b>Gertrude Käsebier</b> (Photo-Secession, 1902). Los estudios sobre la mujer en el arte coinciden con el feminismo y con <b>Robert Stoller</b> (<i>Sex and Gender</i>, 1968).</p>
+      <p><b>Mujer, imagen y medios.</b> El cuerpo femenino ha sido usado como icono (de la Venus de Willendorf a la publicidad). Los cánones de belleza patriarcales convierten a la mujer en "esclava del imaginario masculino". Crítica desde el arte: <b>Valie Export</b> (<i>Genital Panic</i>, 1969), <b>Barbara Kruger</b> (<i>I shop therefore I am</i>, 1987), <b>Jenny Holzer</b> (<i>Protect me from what I want</i>).</p>
+      <p><b>La fotografía feminista.</b> Resurge con fuerza en los años 60-70 (la performance, documentada con la cámara). Tres pilares: la obra como reflexión sobre el género, la experimentación con nuevos materiales y la imaginería vaginal. La cámara se usa como "arma" de crítica social; el <b>autorretrato</b> y el propio cuerpo son la base.</p>
+      <p><b>Fotógrafas clave (objeto y sujeto).</b> <b>Judy Chicago</b> (<i>Red Flag</i>, 1971 — la menstruación visibilizada); <b>Hannah Wilke</b> (serie <i>Intra-Venus</i>, su cuerpo enfermo); <b>Martha Rosler</b> (fotomontajes <i>Bringing the War Home: House Beautiful</i>, 1967-72); <b>Ana Mendieta</b> (<i>Glass on Body</i>, 1972; critica el feminismo "blanco"); <b>Nan Goldin</b> (denuncia de la violencia de género en autorretratos); <b>Cindy Sherman</b> (<i>Film Stills</i>, se convierte en personajes); <b>Esther Ferrer</b> (España, grupo de acción ZAJ).</p>
+
+      <h4 class="lbl">Chuleta de repaso</h4>
+      <div class="chuleta"><ul>
+        <li>Doble papel: mujer como <b>objeto</b> (modelo/musa) → mujer como <b>sujeto</b> (fotógrafa).</li>
+        <li>Clave teórica: <b>mirada patriarcal / male gaze</b>; Stoller, <i>Sex and Gender</i> (1968).</li>
+        <li>Pioneras: <b>Anna Atkins</b> (cianotipos, primer libro fotoilustrado), Cameron, Käsebier.</li>
+        <li>Feminismo (60-70): arte = denuncia; <b>autorretrato</b> y cuerpo como herramienta.</li>
+        <li>Nombres para citar: <b>Judy Chicago, Martha Rosler, Ana Mendieta, Cindy Sherman, Nan Goldin</b>.</li>
+      </ul></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="tag">L16</span>
+      <span class="s-meta">
+        <span class="ttl">Angelitos al cielo. Muerte, ritual funerario y fotografía en La Mancha (1870–1931)</span>
+        <span class="by">Carlos Chaparro Contreras</span>
+      </span>
+      <span class="chev">▾</span>
+    </summary>
+    <div class="body">
+      <div class="central"><b>Idea central:</b> La idea de la fotografía como <b>sustituto de la persona por la imagen</b> (Sontag: toda foto es <i>memento mori</i>) convirtió el retrato de difuntos en parte del <b>ritual funerario</b>. El retrato <b>post mortem</b> tiene un gran valor documental sobre las tradiciones en torno a la muerte.</div>
+
+      <div class="keyfacts">
+        <span>memento mori (Sontag)</span><span>"como vivo / dormido / muerto"</span><span>entierros de gloria</span>
+      </div>
+
+      <h4 class="lbl">Resumen detallado</h4>
+      <p><b>Contexto del s. XIX.</b> Nuevos cementerios (por higiene) y el <b>Romanticismo</b> (exaltación del sentimiento y la muerte) crean el campo abonado para la foto post mortem. Precedente: la pintura de difuntos del Antiguo Régimen.</p>
+      <p><b>Tipología</b> (Virginia de la Cruz, siguiendo a Jay Ruby): el difunto <b>"como vivo"</b> (años 1840-50, daguerrotipia), <b>"como dormido"</b> (1860-70) y <b>"como muerto"</b> (fines del XIX y s. XX, ya con ataúd, dolientes y ritual visible). De la <b>función de recuerdo</b> (a veces el único retrato) se pasa a la de <b>documento social</b>.</p>
+      <p><b>Exequias de párvulos = "entierros de gloria".</b> A los niños menores de 7 años se les consideraba inocentes/ángeles: color blanco, flores, coronas, campanas de fiesta, fórmula "en la gloria lo veamos" y el dicho "angelitos al cielo, chocolate a la barriga". La altísima mortalidad infantil (hasta 300/1000) explica por qué muchos solo tuvieron retrato post mortem.</p>
+      <p><b>Carácter elitista.</b> La fotografía fue "objeto popular pero nunca democrático": cara y exclusiva hasta la llegada de los fotógrafos <b>minuteros</b> (años 1920). Ejemplos en La Mancha: Juan Poujade (~1870), Federico Ventero (~1900), Benjamín Esperón e hijo (~1903, con doliente), Almagro (~1924, como dormido), Felipe Pinel e hijo (1931, documento social). Marco teórico: <b>Barthes</b> (<i>La cámara lúcida</i>) y <b>Sontag</b>.</p>
+
+      <h4 class="lbl">Chuleta de repaso</h4>
+      <div class="chuleta"><ul>
+        <li>Foto = <b>sustituto de la persona</b>; toda foto es <b>memento mori</b> (Sontag).</li>
+        <li>Tres tipos (de la Cruz / Jay Ruby): <b>como vivo</b> → <b>como dormido</b> → <b>como muerto</b>.</li>
+        <li>De <b>recuerdo</b> a <b>documento social</b> del ritual.</li>
+        <li><b>Entierros de gloria</b>: párvulos &lt;7 años = ángeles (blanco, flores, "angelitos al cielo").</li>
+        <li>Foto "popular pero no democrática" (cara) hasta los <b>minuteros</b> (1920).</li>
+        <li>Teóricos: <b>Barthes</b> (La cámara lúcida), <b>Sontag</b>.</li>
+      </ul></div>
+    </div>
+  </details>
+  </section>
+
+  <!-- ===================== MÉTODO ===================== -->
+  <section id="metodo" class="b2">
+  <div class="block-head b2">
+    <div class="kicker">Herramienta práctica</div>
+    <h2>Cómo analizar una fotografía</h2>
+    <p>Las 5 fases de la propuesta metodológica (apuntes de "Mujeres objeto-sujeto"). Útil si el examen pide comentar una imagen.</p>
+  </div>
+  <details class="card" open>
+    <summary>
+      <span class="tag">Guía</span>
+      <span class="s-meta">
+        <span class="ttl">5 fases para comentar una imagen</span>
+        <span class="by">Descripción → poder e ideología</span>
+      </span>
+      <span class="chev">▾</span>
+    </summary>
+    <div class="body">
+      <ol class="method">
+        <li><b>Descripción formal — ¿qué vemos?</b> Personajes, objetos, vestimenta, gestos, composición, encuadre, ángulo, luz/sombra, color, punto focal. Sin interpretar todavía.</li>
+        <li><b>Análisis artístico/estético — ¿cómo se construye el significado?</b> Composición y equilibrio, simetría, perspectiva, profundidad de campo, contrastes, color simbólico, figura/fondo, estilo.</li>
+        <li><b>Interpretación simbólica — ¿qué significa?</b> Símbolos, metáforas, estereotipos, representaciones de género, relaciones de poder, valores transmitidos.</li>
+        <li><b>Contextualización sociocultural y política — ¿por qué se produjo?</b> Fecha, contexto histórico, situación política, medio de difusión, público, intención del autor.</li>
+        <li><b>Relaciones de poder e ideología — ¿qué visión del mundo transmite?</b> Género, clase, etnicidad, edad, autoridad/subordinación: ¿quién es visible?, ¿quién queda ausente?, ¿refuerza o desafía el discurso dominante?</li>
+      </ol>
+    </div>
+  </details>
+  </section>
+
+  <!-- ===================== GLOSARIO ===================== -->
+  <section id="glosario">
+  <div class="block-head">
+    <div class="kicker">Repaso rápido</div>
+    <h2>Glosario de términos clave</h2>
+    <p>Definiciones cortas para asegurar el vocabulario del examen.</p>
+  </div>
+  <details class="card">
+    <summary>
+      <span class="tag">A–Z</span>
+      <span class="s-meta">
+        <span class="ttl">Términos y nombres esenciales</span>
+        <span class="by">Toca para desplegar</span>
+      </span>
+      <span class="chev">▾</span>
+    </summary>
+    <div class="body">
+      <dl class="gloss">
+        <dt>Anamnesis</dt><dd>Historia del trastorno construida con la versión de terceros, sin la voz del paciente (L12).</dd>
+        <dt>Art Nouveau (foto)</dt><dd>Etapa con dos vías: pictorialista (imita la pintura) y "puritana" (fiel a la foto) (L13).</dd>
+        <dt>Bilis negra</dt><dd>Humor cuyo exceso causaba la melancolía en la medicina griega (L10).</dd>
+        <dt>Calotipo</dt><dd>Proceso de Fox Talbot (1841): produce un negativo reproducible (L13).</dd>
+        <dt>Colodión húmedo</dt><dd>Técnica de Archer (1851); variantes: ambrotipo y ferrotipo (L13).</dd>
+        <dt>Daguerrotipo</dt><dd>Proceso de Daguerre (1839): gran detalle, imagen única irreproducible (L13).</dd>
+        <dt>Entierro de gloria</dt><dd>Funeral de párvulos (&lt;7 años) tratados como ángeles: blanco, flores, alegría (L16).</dd>
+        <dt>Fotodinámica</dt><dd>Foto futurista de los Bragaglia que capta el gesto y el movimiento (L14).</dd>
+        <dt>Fotograma</dt><dd>Imagen hecha <i>sin cámara</i>, exponiendo objetos sobre papel sensible (L14).</dd>
+        <dt>Fotomontaje</dt><dd>Término acuñado por el dadá; collage de fotografías con sentido nuevo (L14).</dd>
+        <dt>Gran encierro</dt><dd>Reclusión masiva de la época clásica (s. XVII), Hôpital Général, 1656 (L11).</dd>
+        <dt>Heliografía</dt><dd>Primera imagen fotográfica, de Niépce (1826), "dibujos de sol" (L13).</dd>
+        <dt>Iatromantis</dt><dd>Hombre-médico adivino de la medicina mágico-religiosa griega (L10).</dd>
+        <dt>Male gaze (mirada masculina)</dt><dd>Punto de vista patriarcal que cosifica a la mujer en la imagen (L15).</dd>
+        <dt>Manía (Platón)</dt><dd>Locura divina en 4 tipos: báquica, profética, poética, erótica (L10).</dd>
+        <dt>Memento mori</dt><dd>"Recuerda que morirás"; según Sontag, toda foto lo es (L16).</dd>
+        <dt>Moral insanity</dt><dd>Diagnóstico que atribuía a ciertas mujeres una inmoralidad innata (L12).</dd>
+        <dt>Nueva visión</dt><dd>Concepción soviética/Moholy-Nagy: ángulos inusuales, picados y contrapicados (L14).</dd>
+        <dt>Pictorialismo</dt><dd>Corriente que buscaba que la foto se pareciera a la pintura (L13/L14).</dd>
+        <dt>Positivismo</dt><dd>Filosofía que valida la verdad por hechos objetivos; impulsó la fotografía (L13).</dd>
+        <dt>Post mortem (retrato)</dt><dd>Fotografía del difunto: como vivo, como dormido o como muerto (L16).</dd>
+        <dt>Solarización</dt><dd>Inversión parcial de tonos; recurso surrealista (Man Ray / Lee Miller) (L14).</dd>
+        <dt>Vortografía</dt><dd>Foto abstracta vorticista de Coburn con el "vortoscopio" (L14).</dd>
+        <dt>Zuchthäusern / workhouses</dt><dd>Correccionales alemanes y casas de trabajo inglesas del encierro (L11).</dd>
+      </dl>
+    </div>
+  </details>
+  </section>
+
+  </div>
+  <p class="nohit" id="nohit">Sin resultados para tu búsqueda.</p>
+
+  <footer>
+    Material de estudio elaborado a partir de las 9 lecturas del curso. Úsalo como repaso, no sustituye la lectura completa.
+  </footer>
+</div>
+
+<script>
+  // ---- Theme ----
+  const root=document.documentElement, tbtn=document.getElementById('theme');
+  function setTheme(t){root.setAttribute('data-theme',t); tbtn.textContent=t==='dark'?'☀️':'🌙'; try{localStorage.setItem('tema',t)}catch(e){}}
+  (function(){let saved;try{saved=localStorage.getItem('tema')}catch(e){}
+   if(!saved){saved=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+   setTheme(saved);})();
+  tbtn.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  // ---- Expand / collapse all ----
+  const allBtn=document.getElementById('toggleAll');
+  allBtn.addEventListener('click',()=>{
+    const cards=[...document.querySelectorAll('details.card:not(.hidden)')];
+    const open=cards.some(c=>!c.open);
+    cards.forEach(c=>c.open=open);
+    allBtn.textContent=open?'Cerrar todo':'Abrir todo';
+  });
+
+  // ---- Search filter ----
+  const search=document.getElementById('search'), nohit=document.getElementById('nohit');
+  search.addEventListener('input',()=>{
+    const q=search.value.trim().toLowerCase();
+    let any=false;
+    document.querySelectorAll('details.card').forEach(c=>{
+      const hit = !q || c.textContent.toLowerCase().includes(q);
+      c.classList.toggle('hidden',!hit);
+      if(hit) any=true;
+      if(q && hit) c.open=true; else if(!q) c.open=false;
+    });
+    nohit.style.display = any? 'none':'block';
+  });
+</script>
+</body>
+</html>
