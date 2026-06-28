@@ -99,6 +99,14 @@
   .body li{margin:.32rem 0}
   .chuleta{background:var(--chip); border-radius:12px; padding:.7rem .9rem .7rem; margin:.3rem 0}
   .chuleta ul{margin:.2rem 0; padding-left:1.15rem}
+  .gallery{display:grid; grid-template-columns:repeat(2,1fr); gap:.7rem; margin:.4rem 0}
+  @media(min-width:560px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  figure{margin:0; background:var(--chip); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  figure img{width:100%; height:140px; object-fit:cover; display:block; background:#cfc9bd}
+  figure figcaption{padding:.45rem .55rem; font-size:.76rem; color:var(--muted); line-height:1.35}
+  figure figcaption b{color:var(--ink)}
+  .note{font-size:.82rem; color:var(--muted); background:var(--chip); border-left:3px solid var(--accent2);
+        border-radius:8px; padding:.55rem .7rem; margin:.5rem 0}
   .keyfacts{display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0}
   .keyfacts span{
     font-size:.8rem; background:var(--chip); border:1px solid var(--line);
@@ -289,6 +297,20 @@
       <p><b>Evolución estilística.</b> Tres escuelas iniciales: <b>Neoclasicismo, Romanticismo y Realismo</b> (este ligado al Positivismo). La fotografía influye en la pintura → <b>Impresionismo</b> (1874, en el estudio de Nadar). Luego el <b>Art Nouveau</b>: foto <b>pictorialista</b> (imita la pintura, desenfoques) vs. <b>"puritana"</b> (fiel a la esencia fotográfica).</p>
       <p><b>Latinoamérica.</b> <b>Hércules Florence</b> (Brasil, 1833) fue el primero en usar la palabra "fotografía", cinco años antes que en Europa. El daguerrotipo llega ~1840 con fotógrafos viajeros europeos. La primera generación criolla (último tercio del XIX) procede de la clase privilegiada y refleja ideales positivistas de "orden y progreso"; la <b>Modernidad</b> (denuncia, imagen militante) llega hacia 1930. Más obras conservadas: Argentina, Brasil, México.</p>
 
+      <h4 class="lbl">Línea de tiempo visual (imágenes de la lectura)</h4>
+      <div class="gallery">
+        <figure><img loading="lazy" src="imagenes/01-heliografia-niepce-1826.jpg" alt="Heliografía de Niépce"><figcaption><b>1826 · Heliografía</b><br>Niépce (Francia)</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/02-daguerrotipo-daguerre-1839.jpg" alt="Daguerrotipo de Daguerre"><figcaption><b>1839 · Daguerrotipo</b><br>Daguerre · imagen única</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/03-calotipo-hill-adamson-1845.jpg" alt="Calotipo de Hill y Adamson"><figcaption><b>1841 · Calotipo</b><br>Fox Talbot · negativo (foto: Hill &amp; Adamson, 1845)</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/04-albumina-baldus-1855.jpg" alt="Albúmina de Baldus"><figcaption><b>1847 · A la albúmina</b><br>(foto: Baldus, 1855)</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/05-colodion-humedo-bisson-1860.jpg" alt="Colodión húmedo de los Bisson"><figcaption><b>1851 · Colodión húmedo</b><br>(foto: hermanos Bisson, 1860)</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/06-placa-seca-anschutz-1884.jpg" alt="Placa seca de Anschütz"><figcaption><b>1873 · Placa seca</b><br>(foto: Anschütz, 1884)</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/07-kodak-church-1890.jpg" alt="Fotografía con cámara Kodak"><figcaption><b>1888 · Kodak</b><br>Eastman · se populariza</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/08-leica-salomon-1931.jpg" alt="Fotografía con cámara Leica"><figcaption><b>1925 · Leica 35 mm</b><br>(foto: Salomon, 1931)</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/09-florence-brasil-1833.jpg" alt="Imagen de Hércules Florence"><figcaption><b>1833 · Hércules Florence</b><br>usa la palabra "fotografía" (Brasil)</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/10-modotti-mexico-1930.jpg" alt="Fotografía de Tina Modotti"><figcaption><b>~1930 · Tina Modotti</b><br>Modernidad latinoamericana (México)</figcaption></figure>
+      </div>
+
       <h4 class="lbl">Chuleta de repaso</h4>
       <div class="chuleta"><ul>
         <li>Nace por: <b>Revolución Industrial + burguesía + positivismo</b>.</li>
@@ -389,6 +411,14 @@
       <p><b>Tipología</b> (Virginia de la Cruz, siguiendo a Jay Ruby): el difunto <b>"como vivo"</b> (años 1840-50, daguerrotipia), <b>"como dormido"</b> (1860-70) y <b>"como muerto"</b> (fines del XIX y s. XX, ya con ataúd, dolientes y ritual visible). De la <b>función de recuerdo</b> (a veces el único retrato) se pasa a la de <b>documento social</b>.</p>
       <p><b>Exequias de párvulos = "entierros de gloria".</b> A los niños menores de 7 años se les consideraba inocentes/ángeles: color blanco, flores, coronas, campanas de fiesta, fórmula "en la gloria lo veamos" y el dicho "angelitos al cielo, chocolate a la barriga". La altísima mortalidad infantil (hasta 300/1000) explica por qué muchos solo tuvieron retrato post mortem.</p>
       <p><b>Carácter elitista.</b> La fotografía fue "objeto popular pero nunca democrático": cara y exclusiva hasta la llegada de los fotógrafos <b>minuteros</b> (años 1920). Ejemplos en La Mancha: Juan Poujade (~1870), Federico Ventero (~1900), Benjamín Esperón e hijo (~1903, con doliente), Almagro (~1924, como dormido), Felipe Pinel e hijo (1931, documento social). Marco teórico: <b>Barthes</b> (<i>La cámara lúcida</i>) y <b>Sontag</b>.</p>
+
+      <h4 class="lbl">Los tres tipos de retrato post mortem (imágenes de la lectura)</h4>
+      <p class="note">Nota: son fotografías históricas (s. XIX–XX) de niños fallecidos, incluidas porque son el objeto de estudio de la lectura.</p>
+      <div class="gallery">
+        <figure><img loading="lazy" src="imagenes/11-postmortem-como-vivo.jpg" alt="Retrato post mortem como vivo"><figcaption><b>"Como vivo"</b><br>posado y vestido como si viviera (años 1840-50, usado hasta ~1900)</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/12-postmortem-como-dormido.jpg" alt="Retrato post mortem como dormido"><figcaption><b>"Como dormido"</b><br>aparentando un sueño, rodeado de flores (~1860-70; ej. h. 1924)</figcaption></figure>
+        <figure><img loading="lazy" src="imagenes/13-postmortem-documento-social.jpg" alt="Retrato post mortem como documento social"><figcaption><b>"Como muerto" / documento social</b><br>familia (dolientes) junto al ataúd (fines s. XIX–XX; ej. 1931)</figcaption></figure>
+      </div>
 
       <h4 class="lbl">Chuleta de repaso</h4>
       <div class="chuleta"><ul>
