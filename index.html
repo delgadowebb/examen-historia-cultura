@@ -129,6 +129,45 @@
   mark{background:#ffe49b; color:#1f2328; border-radius:3px}
   [data-theme="dark"] mark{background:#6b5524; color:#fff}
   .hidden{display:none !important}
+
+  /* ---- Progreso de estudio ---- */
+  .progress{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.7rem .9rem; margin:.2rem 0 1rem; box-shadow:var(--shadow)}
+  .progress-top{display:flex; align-items:center; justify-content:space-between; gap:.5rem}
+  .progress-label{font-size:.74rem; letter-spacing:.05em; text-transform:uppercase; font-weight:800; color:var(--muted)}
+  .progress-count{font-size:.9rem; font-weight:800; color:var(--accent2)}
+  .progress-bar{height:10px; border-radius:999px; background:var(--chip); overflow:hidden; margin:.5rem 0}
+  .progress-fill{height:100%; width:0; border-radius:999px; background:var(--accent2); transition:width .35s ease}
+  .progress-foot{display:flex; align-items:center; justify-content:space-between; gap:.5rem}
+  .progress-msg{font-size:.78rem; color:var(--muted)}
+  .progress-reset{font-size:.76rem; color:var(--muted); background:none; border:none; cursor:pointer; padding:.15rem 0; text-decoration:underline}
+  .progress-reset:active{transform:scale(.97)}
+
+  /* ---- Casilla de "estudiada" ---- */
+  .studycheck{
+    flex-shrink:0; width:27px; height:27px; border-radius:50%; border:2px solid var(--line);
+    background:var(--card); color:transparent; display:flex; align-items:center; justify-content:center;
+    font-size:.9rem; font-weight:900; line-height:1; cursor:pointer; margin-top:.05rem;
+    transition:background .15s,border-color .15s,color .15s; -webkit-tap-highlight-color:transparent;
+  }
+  .studycheck::after{content:"✓"}
+  .studycheck:hover{border-color:var(--accent2)}
+  .studycheck.on{background:var(--accent2); border-color:var(--accent2); color:#fff}
+  details.card.studied{border-color:var(--accent2)}
+  details.card.studied summary .ttl{text-decoration:line-through; text-decoration-color:var(--accent2); text-decoration-thickness:1.5px; opacity:.85}
+
+  /* ---- Lightbox ---- */
+  .gallery figure img{cursor:zoom-in}
+  .lightbox{position:fixed; inset:0; z-index:200; background:rgba(8,9,11,.93); display:none; align-items:center; justify-content:center}
+  .lightbox.open{display:flex}
+  .lb-img{max-width:94vw; max-height:80vh; object-fit:contain; border-radius:8px; box-shadow:0 10px 44px rgba(0,0,0,.6); background:#1a1a1a}
+  .lb-cap{position:absolute; left:0; right:0; bottom:0; padding:1.1rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0)); text-align:center; color:#f1f1f1; font-size:.96rem; line-height:1.45; background:linear-gradient(transparent,rgba(0,0,0,.8))}
+  .lb-cap b{color:#fff}
+  .lb-counter{position:absolute; top:1rem; left:1rem; color:#d8d8d8; font-size:.85rem; font-weight:700; letter-spacing:.03em; background:rgba(0,0,0,.35); padding:.2rem .55rem; border-radius:999px}
+  .lb-close{position:absolute; top:.6rem; right:.6rem; width:46px; height:46px; border-radius:50%; border:none; background:rgba(255,255,255,.14); color:#fff; font-size:1.35rem; cursor:pointer; display:flex; align-items:center; justify-content:center}
+  .lb-nav{position:absolute; top:50%; transform:translateY(-50%); width:48px; height:66px; border:none; border-radius:12px; background:rgba(255,255,255,.14); color:#fff; font-size:2rem; cursor:pointer; display:flex; align-items:center; justify-content:center}
+  .lb-prev{left:.5rem} .lb-next{right:.5rem}
+  .lb-close:active,.lb-nav:active{background:rgba(255,255,255,.28)}
+  @media(min-width:560px){.lb-img{max-height:86vh}}
 </style>
 </head>
 <body>
@@ -139,6 +178,18 @@
 
 <div class="wrap">
   <p class="intro">Repaso de las 9 lecturas en dos bloques. Toca cada lectura para abrir el <b>resumen detallado</b> y la <b>chuleta</b> de repaso rápido. Pensado para leer en el teléfono.</p>
+
+  <div class="progress" id="progress">
+    <div class="progress-top">
+      <span class="progress-label">Progreso de estudio</span>
+      <span class="progress-count" id="progCount">0 / 7</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    <div class="progress-foot">
+      <span class="progress-msg" id="progMsg">Marca el círculo ✓ de cada lectura cuando la tengas repasada.</span>
+      <button class="progress-reset" id="progReset" type="button">Reiniciar</button>
+    </div>
+  </div>
 
   <div class="tools">
     <input id="search" type="search" placeholder="Buscar (autor, concepto, fecha…)" autocomplete="off">
@@ -164,6 +215,7 @@
 
   <details class="card">
     <summary>
+      <span class="studycheck" data-lec="L10" role="checkbox" aria-checked="false" tabindex="0" title="Marcar como estudiada"></span>
       <span class="tag">L10</span>
       <span class="s-meta">
         <span class="ttl">Psicopatologías en la Grecia antigua a través de sus mitos</span>
@@ -198,6 +250,7 @@
 
   <details class="card">
     <summary>
+      <span class="studycheck" data-lec="L11" role="checkbox" aria-checked="false" tabindex="0" title="Marcar como estudiada"></span>
       <span class="tag">L11</span>
       <span class="s-meta">
         <span class="ttl">El gran encierro (Historia de la locura en la época clásica)</span>
@@ -232,6 +285,7 @@
 
   <details class="card">
     <summary>
+      <span class="studycheck" data-lec="L12" role="checkbox" aria-checked="false" tabindex="0" title="Marcar como estudiada"></span>
       <span class="tag">L12</span>
       <span class="s-meta">
         <span class="ttl">La construcción cultural de la locura femenina en Costa Rica</span>
@@ -276,6 +330,7 @@
 
   <details class="card">
     <summary>
+      <span class="studycheck" data-lec="L13" role="checkbox" aria-checked="false" tabindex="0" title="Marcar como estudiada"></span>
       <span class="tag">L13</span>
       <span class="s-meta">
         <span class="ttl">Origen y expansión mundial de la fotografía</span>
@@ -324,6 +379,7 @@
 
   <details class="card">
     <summary>
+      <span class="studycheck" data-lec="L14" role="checkbox" aria-checked="false" tabindex="0" title="Marcar como estudiada"></span>
       <span class="tag">L14</span>
       <span class="s-meta">
         <span class="ttl">Fotografía y vanguardias históricas</span>
@@ -359,6 +415,7 @@
 
   <details class="card">
     <summary>
+      <span class="studycheck" data-lec="L15" role="checkbox" aria-checked="false" tabindex="0" title="Marcar como estudiada"></span>
       <span class="tag">L15</span>
       <span class="s-meta">
         <span class="ttl">La mujer como objeto (modelo) y sujeto (fotógrafa) en la fotografía</span>
@@ -392,6 +449,7 @@
 
   <details class="card">
     <summary>
+      <span class="studycheck" data-lec="L16" role="checkbox" aria-checked="false" tabindex="0" title="Marcar como estudiada"></span>
       <span class="tag">L16</span>
       <span class="s-meta">
         <span class="ttl">Angelitos al cielo. Muerte, ritual funerario y fotografía en La Mancha (1870–1931)</span>
@@ -516,6 +574,15 @@
   </footer>
 </div>
 
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Imagen ampliada">
+  <button class="lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
+  <div class="lb-counter" id="lbCounter"></div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
 <script>
   // ---- Theme ----
   const root=document.documentElement, tbtn=document.getElementById('theme');
@@ -547,6 +614,100 @@
     });
     nohit.style.display = any? 'none':'block';
   });
+
+  // ---- Progreso de estudio ----
+  (function(){
+    const KEY='estudiadas';
+    const checks=[...document.querySelectorAll('.studycheck')];
+    const fill=document.getElementById('progFill');
+    const count=document.getElementById('progCount');
+    const msg=document.getElementById('progMsg');
+    const total=checks.length;
+    let done=[];
+    try{done=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){done=[]}
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+    function render(){
+      let n=0;
+      checks.forEach(ch=>{
+        const on=done.includes(ch.dataset.lec);
+        ch.classList.toggle('on',on);
+        ch.setAttribute('aria-checked',on?'true':'false');
+        ch.closest('details.card').classList.toggle('studied',on);
+        if(on)n++;
+      });
+      count.textContent=n+' / '+total;
+      fill.style.width=(total?Math.round(n/total*100):0)+'%';
+      msg.textContent = n===0 ? 'Marca el círculo ✓ de cada lectura cuando la tengas repasada.'
+        : n===total ? '¡Has repasado todas las lecturas! 🎉'
+        : 'Te quedan '+(total-n)+' por repasar.';
+    }
+    function toggle(ch){
+      const id=ch.dataset.lec, i=done.indexOf(id);
+      if(i>=0)done.splice(i,1); else done.push(id);
+      save(); render();
+    }
+    checks.forEach(ch=>{
+      ch.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(ch);});
+      ch.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();toggle(ch);}});
+    });
+    document.getElementById('progReset').addEventListener('click',()=>{
+      if(done.length && !confirm('¿Borrar tu progreso de estudio?'))return;
+      done=[]; save(); render();
+    });
+    render();
+  })();
+
+  // ---- Lightbox (galería ampliable) ----
+  (function(){
+    const lb=document.getElementById('lightbox');
+    const lbImg=document.getElementById('lbImg');
+    const lbCap=document.getElementById('lbCap');
+    const lbCounter=document.getElementById('lbCounter');
+    let group=[], idx=0;
+    function show(i){
+      idx=(i+group.length)%group.length;
+      const f=group[idx];
+      lbImg.src=f.src; lbImg.alt=f.alt;
+      lbCap.innerHTML=f.cap;
+      lbCounter.textContent=(idx+1)+' / '+group.length;
+    }
+    function open(figs,i){
+      group=figs; show(i);
+      lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+    }
+    function close(){
+      lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+      document.body.style.overflow=''; lbImg.removeAttribute('src');
+    }
+    document.querySelectorAll('.gallery').forEach(g=>{
+      const figs=[...g.querySelectorAll('figure')].map(fig=>{
+        const img=fig.querySelector('img'), cap=fig.querySelector('figcaption');
+        return {src:img.getAttribute('src'), alt:img.alt||'', cap:cap?cap.innerHTML:''};
+      });
+      g.querySelectorAll('figure img').forEach((img,i)=>{
+        img.addEventListener('click',()=>open(figs,i));
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click',close);
+    document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();show(idx-1);});
+    document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();show(idx+1);});
+    lb.addEventListener('click',e=>{if(e.target===lb)close();});
+    document.addEventListener('keydown',e=>{
+      if(!lb.classList.contains('open'))return;
+      if(e.key==='Escape')close();
+      else if(e.key==='ArrowLeft')show(idx-1);
+      else if(e.key==='ArrowRight')show(idx+1);
+    });
+    let x0=null;
+    lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+    lb.addEventListener('touchend',e=>{
+      if(x0===null)return;
+      const dx=e.changedTouches[0].clientX-x0;
+      if(Math.abs(dx)>40){show(dx<0?idx+1:idx-1);}
+      x0=null;
+    });
+  })();
 </script>
 </body>
 </html>
